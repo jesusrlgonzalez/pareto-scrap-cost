@@ -2,6 +2,8 @@
 
 *[English](README.md) · Español*
 
+**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/scrap-copq-analytics/)**
+
 **Cómo encontrar las palancas que reducen el scrap en una planta de autopartes, cuantificarlas en pesos y validarlas con estadística.**
 
 Python (pandas, statsmodels) · SQL (PostgreSQL) · control estadístico de procesos · GLM binomial · Streamlit
