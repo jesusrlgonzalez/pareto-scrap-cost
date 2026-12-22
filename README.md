@@ -4,6 +4,8 @@
 
 **[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Project page](https://jesusrlgonzalez.github.io/scrap-copq-analytics/)**
 
+> **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/donde-se-va-el-dinero-del-scrap/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+
 **How to find the levers that reduce scrap in an auto-parts plant, put a peso value on them and validate them with statistics.**
 
 Python (pandas, statsmodels) · SQL (PostgreSQL) · statistical process control · binomial GLM · Streamlit
