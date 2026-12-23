@@ -1,5 +1,5 @@
 // La web queda guardada en el dispositivo después de la primera visita y abre sin conexión.
-const CACHE = 'jrg-web-v2';
+const CACHE = 'jrg-web-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
