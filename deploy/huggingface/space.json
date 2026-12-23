@@ -18,7 +18,7 @@
   ],
   "short_description": "Scrap cost and levers; try it with your plant's Excel",
   "summary": "Synthetic auto-parts plant, or upload your own Excel: the diagnosis runs in your browser and your data never leave it.",
-  "repo": "scrap-copq-analytics",
+  "repo": "pareto-scrap-cost",
   "license": "mit",
   "streamlitConfig": {
     "theme.base": "light",

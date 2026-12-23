@@ -2,7 +2,7 @@
 
 *English · [Español](README.es.md)*
 
-**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Project page](https://jesusrlgonzalez.github.io/scrap-copq-analytics/)**
+**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Project page](https://jesusrlgonzalez.github.io/pareto-scrap-cost/)**
 
 > **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/donde-se-va-el-dinero-del-scrap/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
 

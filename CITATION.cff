@@ -8,8 +8,8 @@ authors:
 license: MIT
 version: "1.2.0"
 date-released: "2026-10-16"
-repository-code: "https://github.com/jesusrlgonzalez/scrap-copq-analytics"
-url: "https://jesusrlgonzalez.github.io/scrap-copq-analytics/"
+repository-code: "https://github.com/jesusrlgonzalez/pareto-scrap-cost"
+url: "https://jesusrlgonzalez.github.io/pareto-scrap-cost/"
 keywords:
   - manufacturing analytics
   - statistical process control
