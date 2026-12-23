@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or its evidence, please cite it as below."
+title: "Scrap and cost-of-poor-quality analytics for an auto-parts plant"
+type: software
+authors:
+  - family-names: "González"
+    given-names: "Jesús R. L."
+license: MIT
+version: "1.2.0"
+date-released: "2026-10-16"
+repository-code: "https://github.com/jesusrlgonzalez/pareto-scrap-cost"
+url: "https://jesusrlgonzalez.github.io/pareto-scrap-cost/"
+keywords:
+  - manufacturing analytics
+  - statistical process control
+  - cost of quality
+  - GLM

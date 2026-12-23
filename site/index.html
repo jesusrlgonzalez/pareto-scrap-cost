@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrap and cost of poor quality | Jesús R. L. González</title>
+<meta name="description" content="Shift-level production records, cleaned and validated, turned into a cost Pareto, Laney p′ charts and a binomial model that values each improvement lever in pesos.">
+<meta property="og:title" content="Where does the scrap money go?">
+<meta property="og:description" content="Estimated MXN 1.23 M yearly saving from three levers, 14.5 % of COPQ, in a synthetic plant (not observed)">
+<meta property="og:image" content="https://jesusrlgonzalez.github.io/pareto-scrap-cost/figures/pareto_piezas_vs_costo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Señal de campo: tokens del archivo de Figma «Predix · MVP 3», propuesta B */
+:root{--blanco:#FFFFFF;--negro-senal:#0E0F11;--amarillo-vial:#FFD21F;--agotado:#D7261E;--a-favor:#1F7A3D;--gris-texto:#4A4E54;--linea:#C9CDD1;--fondo:#F6F7F5;--salida:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--negro-senal);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:var(--negro-senal);text-underline-offset:.18em;text-decoration-thickness:1.5px}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--negro-senal);outline-offset:2px;box-shadow:0 0 0 5px var(--amarillo-vial);border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header.top{margin:0 calc(50% - 50vw);padding:1rem calc(50vw - 50% + 1.25rem);background:var(--negro-senal);color:var(--blanco);font-size:.95rem;font-weight:600;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header.top a{color:var(--blanco);text-decoration:none}
+header.top a:first-child{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.25rem;line-height:1}
+header.top a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3rem;align-items:center;padding:3rem 0}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;max-width:18ch}
+h2{font-size:1.75rem;font-weight:700;margin-bottom:1rem}
+.lead{font-size:1.15rem;line-height:1.5;max-width:56ch;margin:1.25rem 0 1.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{position:relative;display:inline-flex;align-items:center;font-weight:600;font-size:1rem;padding:.8rem 1.15rem;border-radius:4px;text-decoration:none;border:1.5px solid var(--gris-texto);color:var(--negro-senal);background:var(--blanco);transition:transform 100ms var(--salida),background-color 150ms var(--salida)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--amarillo-vial);border-color:var(--amarillo-vial);border-radius:6px;font-size:1.05rem;padding:.95rem 1.3rem}
+.btn.primary:hover{background:#F2C400;border-color:#F2C400}
+.btn.secondary:hover{background:var(--fondo)}
+.tagbox{display:flex;justify-content:center}
+.tag{position:relative;width:min(19rem,100%);background:var(--amarillo-vial);color:var(--negro-senal);padding:1.6rem;border-radius:4px;border-top:10px solid var(--negro-senal)}
+.tag .value{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(3rem,7vw,4.4rem);line-height:1;display:block}
+.tag .label{display:block;margin-top:.6rem;font-size:1.02rem;line-height:1.4;font-weight:600}
+.tag .note{display:block;margin-top:1rem;padding-top:.75rem;border-top:1.5px solid var(--negro-senal);font-size:.88rem}
+section{padding:2.75rem 0;border-top:1px solid var(--linea)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0}
+.facts div{padding:1rem;border:1px solid var(--linea);border-radius:4px;background:var(--blanco)}
+.facts dt{font-size:.95rem;font-weight:600;color:var(--gris-texto)}
+.facts dd{margin:.25rem 0 0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:1.45rem;line-height:1.15}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--linea);border-radius:4px}
+figcaption{margin-top:.75rem;color:var(--gris-texto);font-size:.95rem;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}
+ol,ul{margin:0;padding-left:1.3rem}
+li{margin:.35rem 0;max-width:62ch}
+li::marker{color:var(--gris-texto)}
+.demo{background:var(--negro-senal);color:var(--blanco);border-radius:4px;padding:1.75rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.demo h2{color:var(--blanco)}
+.demo p{margin:.4rem 0 0;color:#D9DBDE;max-width:52ch}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--linea);font-size:.95rem;color:var(--gris-texto)}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:.6rem 0 1.4rem}
+footer a{font-weight:600}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr;gap:2.25rem}.facts{grid-template-columns:1fr}.tagbox{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a href="https://github.com/jesusrlgonzalez">Jesús R. L. González</a><a href="https://github.com/jesusrlgonzalez/pareto-scrap-cost">Source code on GitHub</a></header>
+<main>
+<div class="hero">
+<div>
+<h1>Where does the scrap money go?</h1>
+<p class="lead">Shift-level production records, cleaned and validated, turned into a cost Pareto, Laney p′ charts and a binomial model that values each improvement lever in pesos.</p>
+<div class="actions"><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics">Open the live demo</a><a class="btn secondary" href="https://github.com/jesusrlgonzalez/pareto-scrap-cost">Read the code</a></div>
+</div>
+<div class="tagbox"><p class="tag"><span class="value">MXN 1.23 M</span><span class="label">estimated yearly saving from three levers, 14.5 % of COPQ (not observed)</span><span class="note">Synthetic plant data, median of 2,000 simulations</span></p></div>
+</div>
+<section aria-labelledby="result"><h2 id="result">What the result means</h2><dl class="facts"><div><dt>Largest lever</dt><dd>Preventive maintenance on the welding line every 170–180 h: MXN 1.03 M</dd></div><div><dt>Misleading volume</dt><dd>Lack of fusion is 5 % of scrapped parts but 16 % of the cost</dd></div><div><dt>Model vs baselines</dt><dd>Mean absolute error 0.65 pp vs 1.04 and 1.18 for two baselines</dd></div><div><dt>Delivery</dt><dd>SQL on PostgreSQL, Streamlit dashboard and Docker</dd></div></dl></section>
+<section aria-labelledby="chart"><h2 id="chart" class="visually-plain">The main chart</h2><figure><img src="figures/pareto_piezas_vs_costo.png" alt="Pareto by parts against Pareto by cost" loading="lazy"><figcaption>The defect that tops the parts Pareto is not the one that tops the cost Pareto.</figcaption></figure></section>
+<section class="two"><div><h2>How the decision was made</h2><ol><li>Cleaning with every correction logged.</li><li>Cost of poor quality and a double Pareto.</li><li>Laney p′ charts to separate real signals from overdispersion.</li><li>Binomial GLM validated out of sample and a savings simulation with uncertainty.</li></ol></div><div><h2>What it does not claim</h2><ul><li>Synthetic data with seeded effects, built to demonstrate the method.</li><li>Observational model: a before/after pilot is the definitive test.</li><li>Lever costs are assumptions.</li></ul><p><a href="https://github.com/jesusrlgonzalez/pareto-scrap-cost/blob/main/notebooks/analisis_scrap_copq.ipynb">Analysis notebook</a> and full evidence in the repository.</p></div></section>
+<section><div class="demo"><div><h2>Try it</h2><p>Filter by line and shift, and move the maintenance interval to see the saving.</p></div><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics">Open the live demo</a></div></section>
+</main>
+<footer><p>Do you have this problem in your company? <a href="https://jesusrlgonzalez.github.io/landing/soluciones/donde-se-va-el-dinero-del-scrap/">See what I propose</a> or my <a href="https://jesusrlgonzalez.github.io/landing/productos/">products and services</a> (in Spanish).</p><p>Other projects</p><ul><li><a href="https://jesusrlgonzalez.github.io/aps-failure-intelligence/">APS failure triage</a></li><li><a href="https://jesusrlgonzalez.github.io/steel-plates-quality-mlops/">Steel-plate defect classification</a></li><li><a href="https://jesusrlgonzalez.github.io/predictive-maintenance-survival-cmapss/">Condition-based maintenance</a></li><li><a href="https://jesusrlgonzalez.github.io/predictive-quality-mlops/">Predictive quality on SECOM</a></li><li><a href="https://jesusrlgonzalez.github.io/predix/">Demand and inventory for grocery stores</a></li></ul><p>Jesús R. L. González, data scientist in manufacturing operations and quality.</p></footer>
+</div>
+</body>
+</html>
