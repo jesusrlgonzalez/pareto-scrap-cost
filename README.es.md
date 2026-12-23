@@ -1,10 +1,49 @@
-# Analítica de scrap y costo de no calidad (COPQ)
+# Pareto: ¿dónde se va el dinero del scrap?
 
-*[English](README.md) · Español*
+*[English](README.md) · Español · [Deutsch](README.de.md)*
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/pareto-scrap-cost/)**
+**[Pruébalo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/pareto-scrap-cost/)**
 
-> **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/donde-se-va-el-dinero-del-scrap/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
+**La pregunta.** Una planta de autopartes desecha piezas en tres líneas. ¿Qué corrige primero?
+
+**La respuesta: lo que más cuesta, no lo que más se repite.** En la planta de ejemplo, la mala calidad cuesta 8.46 millones de pesos al año, y un defecto es el 5 % de las piezas desechadas y el 16 % del costo. La planta y sus cifras son **sintéticas**: sirven para enseñar el método, no son un resultado con un cliente.
+
+## Cómo lo pensé
+
+1. **Lo que parecía.** Al contar piezas, la falta de fusión queda casi al final de la lista.
+2. **Lo que me detuvo.** Al ponerle precio, triplica su peso: además del scrap, originó 6 de los 8 reclamos de cliente.
+3. **Contra qué lo comparé.** Contra predecir el scrap con el promedio de cada línea. El error bajó de 1.18 a 0.65 puntos, así que las causas sí explican algo.
+4. **Lo que descarté.** Llamar «ahorro» a los 1.23 millones de pesos al año que estima el modelo. Nadie los ha medido.
+5. **Lo que haría.** Cambiar una sola cosa, el intervalo de mantenimiento de una línea, y comparar ocho semanas antes y ocho después.
+
+La falta de fusión no siempre se ve por fuera. La conozco de mi formación de cuatro años en Alemania, con especialidad en soldadura: por eso no me fío de un Pareto que solo cuenta piezas.
+
+## ¿Funcionó el cambio?
+
+La demo compara el antes y el después en tu línea, y no celebra de más. En la planta de ejemplo, **sin que nadie mejorara nada**, el scrap de la línea L3 bajó de 3.56 % a 3.07 % en octubre. Una comparación simple lo daría por bueno. La herramienta responde «no demostrado», porque en 25 % de 24 fechas anteriores la línea ya se había movido igual o más.
+
+La puse a prueba con 57 comparaciones simuladas:
+
+| Qué pasó en realidad | Cuántas veces dijo «bajó» |
+|---|---:|
+| Nadie mejoró nada | 1 de 57 |
+| El scrap se redujo 40 % | 52 de 57 |
+
+## Qué haría falta en tu empresa
+
+| Necesitas | Detalle |
+|---|---|
+| Producción | Fecha, línea, turno, número de parte, piezas hechas y desechadas. Mínimo 3 meses |
+| Costos | Material y conversión por pieza |
+| Una persona | Quien puede cambiar una sola cosa en una línea y sostenerla ocho semanas |
+
+**¿Esto te pasa en tu trabajo?** [Escríbeme](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Procedencia.** Versión 2 de un proyecto propio iniciado en octubre de 2026. El historial conserva las fechas originales; se unificaron los datos del autor.
+
+---
+
+# Detalle técnico
 
 **Cómo encontrar las palancas que reducen el scrap en una planta de autopartes, cuantificarlas en pesos y validarlas con estadística.**
 
@@ -76,7 +115,7 @@ El análisis completo, con la explicación de cada paso, está en [`notebooks/an
 
 ![Tablero: simulador de ahorro](reports/figures/tablero.png)
 
-## Úsalo con los datos de tu planta (MVP)
+## Úsalo con los datos de tu planta
 
 El modo **«Tus datos»** del tablero aplica el mismo diagnóstico al Excel de una planta real, sin suponer nombres de líneas, turnos ni proveedores.
 
@@ -99,7 +138,7 @@ pip install -r requirements-dev.txt
 python -m scrap_copq.generate      # opcional: regenera los datos sintéticos
 python -m scrap_copq.clean         # limpieza y validación
 python -m scrap_copq.intake plantilla_scrap.xlsx   # plantilla de Excel para una planta real
-pytest                             # 44 pruebas: métricas, limpieza, modelo, SQL, entrada del MVP, conciliación y contrato numérico
+pytest                             # pruebas: métricas, limpieza, modelo, SQL, entrada del MVP, conciliación y contrato numérico
 streamlit run streamlit_app.py     # tablero
 jupyter lab notebooks/analisis_scrap_copq.ipynb
 ```

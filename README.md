@@ -1,10 +1,49 @@
-# Scrap and cost-of-poor-quality (COPQ) analytics
+# Pareto: where does the scrap money go?
 
-*English · [Español](README.es.md)*
+*English · [Español](README.es.md) · [Deutsch](README.de.md)*
 
-**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Project page](https://jesusrlgonzalez.github.io/pareto-scrap-cost/)**
+**[Try it](https://huggingface.co/spaces/JesusRLGonzalez/scrap-copq-analytics)** | **[Project page](https://jesusrlgonzalez.github.io/pareto-scrap-cost/)**
 
-> **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/donde-se-va-el-dinero-del-scrap/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+**The question.** An auto-parts plant scraps parts on three lines. What does it fix first?
+
+**The answer: what costs most, not what happens most.** In the example plant, poor quality costs 8.46 million pesos a year, and one defect is 5 % of the scrapped parts and 16 % of the cost. The plant and its figures are **synthetic**: they show the method, they are not a result with a client.
+
+## How I thought about it
+
+1. **What it looked like.** Counting parts, lack of fusion sits near the bottom of the list.
+2. **What stopped me.** Once priced, its weight triples: besides the scrap, it caused 6 of the 8 customer claims.
+3. **What I compared it with.** Predicting scrap with each line's average. The error fell from 1.18 to 0.65 points, so the causes do explain something.
+4. **What I discarded.** Calling the 1.23 million pesos a year the model estimates a "saving". Nobody has measured it.
+5. **What I would do.** Change one single thing, the maintenance interval of one line, and compare eight weeks before with eight weeks after.
+
+Lack of fusion does not always show on the outside. I know it from my four years of training in Germany, specialising in welding: that is why I do not trust a Pareto that only counts parts.
+
+## Did the change work?
+
+The demo compares before and after on your line, and does not celebrate too soon. In the example plant, **with nobody improving anything**, scrap on line L3 fell from 3.56 % to 3.07 % in October. A simple comparison would accept it. The tool answers "not proven", because on 25 % of 24 earlier dates the line had already moved as much or more.
+
+I tested it with 57 simulated comparisons:
+
+| What really happened | How often it said "it fell" |
+|---|---:|
+| Nobody improved anything | 1 of 57 |
+| Scrap was cut by 40 % | 52 of 57 |
+
+## What your company would need
+
+| You need | Detail |
+|---|---|
+| Production | Date, line, shift, part number, parts made and scrapped. At least 3 months |
+| Costs | Material and conversion per part |
+| A person | Someone who can change one single thing on a line and hold it for eight weeks |
+
+**Does this happen where you work?** [Write to me](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Provenance.** Version 2 of a personal project started in October 2026. The history keeps the original dates; the author's details were unified.
+
+---
+
+# Technical detail
 
 **How to find the levers that reduce scrap in an auto-parts plant, put a peso value on them and validate them with statistics.**
 
@@ -76,7 +115,7 @@ The full analysis, with an explanation of each step, is in [`notebooks/analisis_
 
 ![Dashboard: savings simulator](reports/figures/tablero.png)
 
-## Use it with your plant's data (MVP)
+## Use it with your plant's data
 
 The **"Tus datos"** mode of the dashboard runs the same diagnosis on a real plant's Excel file. It does not assume line, shift or supplier names.
 
@@ -99,7 +138,7 @@ pip install -r requirements-dev.txt
 python -m scrap_copq.generate      # optional: regenerate the synthetic data
 python -m scrap_copq.clean         # cleaning and validation
 python -m scrap_copq.intake plantilla_scrap.xlsx   # Excel template for a real plant
-pytest                             # 44 tests: metrics, cleaning, model, SQL, the MVP intake, reconciliation and numeric contract
+pytest                             # tests: metrics, cleaning, model, SQL, the MVP intake, reconciliation and numeric contract
 streamlit run streamlit_app.py     # dashboard
 jupyter lab notebooks/analisis_scrap_copq.ipynb
 ```

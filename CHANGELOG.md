@@ -4,6 +4,13 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### Added
+- `scrap_copq.antes_despues` and a section in «Tus datos»: before and after a change on one line, with a weekly block bootstrap, the same comparison repeated on earlier dates of that line, and what the other lines did. On the synthetic plant it claims a drop once in 57 comparisons with no improvement, and 52 times in 57 when scrap is cut by 40 %.
+
+### Renamed
+- Repository renamed to `pareto-scrap-cost`. The READMEs open with the question, the answer and how it was reached; a short German README was added. No previous figure changes.
+- Portfolio page: «Seis casos» instead of «Seis productos», and leak-free validation instead of time-based validation, which is not true of every case.
+
 ### Fixed
 - «Tus datos» in the browser demo crashed on any recalculation with the same file (for example after changing the plant name): `st.cache_data` stored the diagnosis with pickle and Stlite/Pyodide could not rebuild pandas text columns (`NotImplementedError`). `_run` is no longer cached; a spinner shows while it computes. New `tests/test_ui_recalculo.py` runs the app three times with the same file, changes the plant name and one cost assumption, and fails if `_run` is cached again. No figure changes.
 

@@ -1,8 +1,9 @@
 """Pestaña «Tus datos»: el diagnóstico sobre el Excel de una planta real, procesado en el navegador."""
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from . import diagnose as dg, intake, report as rp
+from . import antes_despues as ad, diagnose as dg, intake, report as rp
 from .supuestos import REFERENCIA, Supuestos
 
 BLUE, GREY, INK = "#0E0F11", "#C9CDD1", "#0E0F11"  # negro señal resalta el 80 %, línea el resto
@@ -39,6 +40,35 @@ def _pareto_fig(pc, pp):
     fig.update_layout(title="Pareto por costo (en negro, el 80 %)", height=340, margin=dict(l=10, r=10, t=50, b=10),
                       yaxis=dict(ticksuffix=" %"), plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", font_color=INK, font_family="Barlow, system-ui, sans-serif")
     return fig
+
+
+def _antes_despues(data, ejemplo: bool):
+    st.markdown("#### ¿Funcionó el cambio? Antes y después")
+    st.markdown("Elige la línea donde cambiaste **una sola cosa** y el día en que empezó. Se comparan hasta 8 semanas de cada lado.")
+    prod = data["prod"]
+    lineas = sorted(prod["linea"].unique())
+    lo, hi = prod["fecha"].min(), prod["fecha"].max()
+    es_ej = ejemplo and "L3" in lineas
+    fecha = pd.Timestamp("2025-10-06") if es_ej else lo + (hi - lo) * 2 / 3
+    a, b = st.columns(2)
+    linea = a.selectbox("Línea que cambió", lineas, index=lineas.index("L3") if es_ej else 0)
+    cambio = b.date_input("Primer día con el cambio", fecha.date(), min_value=lo.date(), max_value=hi.date(), format="DD/MM/YYYY")
+    cat = data["catalog"].set_index("producto")
+    r = ad.comparar(prod, linea, cambio, cat["costo_material_mxn"] + cat["costo_conversion_mxn"])
+    if not r["ok"]:
+        st.info(r["motivo"])
+        return
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Scrap antes", f"{r['antes']:.2%}", border=True)
+    c2.metric("Scrap después", f"{r['despues']:.2%}", f"{100 * r['diferencia']:+.2f} puntos", delta_color="inverse", border=True)
+    c3.metric("Veredicto", r["veredicto"].capitalize(), border=True)
+    aviso = {"bajó": st.success, "subió": st.error}.get(r["veredicto"], st.warning)
+    aviso(_md(ad.explicar(r)))
+    otras = "" if r["otras_lineas"] is None else (
+        f"En las mismas fechas, las demás líneas cambiaron {100 * r['otras_lineas']:+.2f} puntos. ")
+    st.caption(otras + "La comparación dice si el scrap cambió, no por qué. Elige la fecha antes de ver el resultado: probar varias "
+               "hasta que una salga bien no demuestra nada."
+               + (" En la planta de ejemplo no hubo ninguna mejora." if es_ej else ""))
 
 
 def render():
@@ -145,6 +175,7 @@ def render():
 
     for a, b in rp.eight_d(r):
         st.markdown(f"**{a}.** {_md(b)}")
+    _antes_despues(data, up is None)
     html_report = rp.report_html(r, issues, plant, (data["filas_leidas"], data["filas_validas"]))
     st.download_button("Descargar reporte de una página (HTML, imprimible a PDF)", html_report.encode("utf-8"),
                        "diagnostico_scrap.html", "text/html", type="primary")
